@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | SkillSwap</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-md site-nav">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Skill<span>Swap</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto align-items-md-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Log in</a></li>
+        <li class="nav-item"><a class="btn-main nav-link ms-2" href="register.html" style="color:#2f3452">Sign up</a></li>
+      </ul>
+      <button id="themeBtn" class="theme-btn ms-md-3" type="button"></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Top big section -->
+<header class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="hero-tag">Free skill exchange community</span>
+        <h1>Teach what you know. Learn what you love.</h1>
+        <p class="muted mt-3" style="font-size:19px">Tell us the skill you can teach and the one you want to learn. We connect you with someone who wants the exact opposite, so both of you learn for free.</p>
+        <a href="register.html" class="btn btn-main btn-lg mt-3">Create your profile</a>
+        <a href="login.html" class="btn btn-soft btn-lg mt-3">Log in</a>
+      </div>
+
+      <!-- Diagram: User 1 <-> User 2 -->
+      <div class="col-lg-6">
+        <div class="box">
+          <div class="swap">
+            <div class="person">
+              <div class="avatar">A</div>
+              <b>User 1</b><br>
+              <small>Knows</small><br><span class="chip">Python</span><br>
+              <small>Wants</small><br><span class="chip want">Guitar</span>
+            </div>
+            <div class="arrow">&#8596;<small>swap</small></div>
+            <div class="person">
+              <div class="avatar green">B</div>
+              <b>User 2</b><br>
+              <small>Knows</small><br><span class="chip">Guitar</span><br>
+              <small>Wants</small><br><span class="chip want">Python</span>
+            </div>
+          </div>
+          <p class="text-center muted mb-0 mt-3"><small>User 1 teaches Python and learns Guitar. User 2 teaches Guitar and learns Python. It's a match!</small></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- How it works -->
+<section class="section">
+  <div class="container">
+    <h2 class="mb-4">How it works</h2>
+    <div class="row g-3">
+      <div class="col-md-4"><div class="box h-100"><div class="step-number">1</div><h3>Sign up</h3><p class="muted mb-0">Create an account with your name and email.</p></div></div>
+      <div class="col-md-4"><div class="box h-100"><div class="step-number">2</div><h3>Add your skills</h3><p class="muted mb-0">List what you can teach and what you want to learn.</p></div></div>
+      <div class="col-md-4"><div class="box h-100"><div class="step-number">3</div><h3>Get matched</h3><p class="muted mb-0">We find people whose skills fit yours, then you connect.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Why SkillSwap -->
+<section class="section">
+  <div class="container">
+    <h2 class="mb-4">Why SkillSwap</h2>
+    <div class="row g-3">
+      <div class="col-sm-6 col-lg-3"><div class="feature bg-lavender"><div class="icon">🤝</div><h3>Fair swaps</h3><p class="mb-0">Everyone teaches and everyone learns.</p></div></div>
+      <div class="col-sm-6 col-lg-3"><div class="feature bg-mint"><div class="icon">🎯</div><h3>Smart matching</h3><p class="mb-0">Matches based on what you know and want.</p></div></div>
+      <div class="col-sm-6 col-lg-3"><div class="feature bg-peach"><div class="icon">💸</div><h3>100% free</h3><p class="mb-0">Skills are the currency. No fees.</p></div></div>
+      <div class="col-sm-6 col-lg-3"><div class="feature bg-sky"><div class="icon">🌱</div><h3>Your pace</h3><p class="mb-0">Decide timing and format with your partner.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to action -->
+<section class="section">
+  <div class="container">
+    <div class="cta">
+      <h2>Ready to swap your first skill?</h2>
+      <p class="muted">It takes less than a minute to join.</p>
+      <a href="register.html" class="btn btn-main btn-lg">Get started</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container text-center">
+    <b>SkillSwap</b> - teach what you know, learn what you want.<br>
+    <small>© 2026 SkillSwap. College web development project.</small>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/theme.js"></script>
+</body>
+</html>
