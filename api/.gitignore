@@ -1,0 +1,15 @@
+# Environment / secrets
+.env
+.env.*
+
+# XAMPP / local files
+xampp/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
