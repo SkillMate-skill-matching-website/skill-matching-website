@@ -21,7 +21,9 @@ if ($email === "" || $password === "") {
 }
 
 $stmt = $conn->prepare(
-    "SELECT user_id, name, email, password FROM users WHERE email = ?"
+     "SELECT id AS user_id, name, email, password
+     FROM users
+     WHERE email = ?"
 );
 
 $stmt->bind_param("s", $email);
