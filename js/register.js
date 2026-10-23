@@ -1,7 +1,9 @@
-// Checks the register form before it is sent
+// Validate and submit the registration form
 var form = document.getElementById("registerForm");
 
-form.addEventListener("submit", function (e) {
+form.addEventListener("submit", async function (e) {
+  e.preventDefault();
+
   var password = document.getElementById("password").value;
   var confirm = document.getElementById("confirm").value;
   var teach = form.querySelector("input[name=teach]").value;
@@ -9,9 +11,30 @@ form.addEventListener("submit", function (e) {
 
   if (password !== confirm) {
     alert("Passwords do not match");
-    e.preventDefault();
-  } else if (teach === "" || learn === "") {
+    return;
+  }
+
+  if (teach === "" || learn === "") {
     alert("Please add at least one skill you can teach and one you want to learn");
-    e.preventDefault();
+    return;
+  }
+
+  try {
+    var response = await fetch("../api/register.php", {
+      method: "POST",
+      body: new FormData(form)
+    });
+
+    var data = await response.json();
+
+    if (data.success) {
+      alert("Registration successful!");
+      window.location.href = "login.html";
+    } else {
+      alert(data.message || "Registration failed");
+    }
+  } catch (error) {
+    alert("Could not connect to the server. Check that XAMPP is running.");
+    console.error(error);
   }
 });
