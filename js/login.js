@@ -1,5 +1,5 @@
 // TODO: replace with the real path of the PHP login file, e.g. "../api/login.php"
-const LOGIN_API_URL = "YOUR_LOGIN_API_URL";
+const LOGIN_API_URL = "../api/login.php";
 
 const form = document.getElementById("loginForm");
 const errorBox = document.getElementById("loginError");
