@@ -1,17 +1,41 @@
-// Checks the register form before it is sent
-var form = document.getElementById("registerForm");
 
-form.addEventListener("submit", function (e) {
-  var password = document.getElementById("password").value;
-  var confirm = document.getElementById("confirm").value;
-  var teach = form.querySelector("input[name=teach]").value;
-  var learn = form.querySelector("input[name=learn]").value;
+const form = document.getElementById("registerForm");
 
-  if (password !== confirm) {
-    alert("Passwords do not match");
+// Check the register form before it is sent
+form.addEventListener("submit", async function (e) {
     e.preventDefault();
-  } else if (teach === "" || learn === "") {
-    alert("Please add at least one skill you can teach and one you want to learn");
-    e.preventDefault();
-  }
+
+    const password = document.getElementById("password").value;
+    const confirm = document.getElementById("confirm").value;
+    const teach = form.querySelector('input[name="teach"]').value;
+    const learn = form.querySelector('input[name="learn"]').value;
+
+    if (password !== confirm) {
+        alert("Passwords do not match");
+        return;
+    }
+
+    if (teach.trim() === "" || learn.trim() === "") {
+        alert("Please add at least one skill you can teach and one you want to learn");
+        return;
+    }
+
+    try {
+        const response = await fetch("../api/register.php", {
+            method: "POST",
+            body: new FormData(form)
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            alert("Registration successful! Please log in.");
+            window.location.href = "login.html";
+        } else {
+            alert(data.message || "Registration failed.");
+        }
+    } catch (error) {
+        console.error("Registration error:", error);
+        alert("Something went wrong. Check the browser Console.");
+    }
 });
