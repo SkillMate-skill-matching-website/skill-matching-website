@@ -179,3 +179,26 @@ body.dark .hero-tag { background-color: #2f4a46; }
   h1 { font-size: 34px; }
   .person { width: 120px; }
 }
+
+/* Skill input boxes */
+.tagbox {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 6px 10px;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    background-color: #fff;
+}
+
+.tagbox .tag-input {
+    flex: 1;
+    min-width: 150px;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 4px;
+    color: inherit;
+}
