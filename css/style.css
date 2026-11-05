@@ -202,3 +202,38 @@ body.dark .hero-tag { background-color: #2f4a46; }
     padding: 4px;
     color: inherit;
 }
+
+/* Accept and Reject buttons */
+
+.match-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.accept-btn,
+.reject-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.accept-btn {
+    background-color: #198754;
+}
+
+.accept-btn:hover {
+    background-color: #146c43;
+}
+
+.reject-btn {
+    background-color: #dc3545;
+}
+
+.reject-btn:hover {
+    background-color: #b02a37;
+}
