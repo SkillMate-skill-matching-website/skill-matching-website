@@ -1,4 +1,4 @@
-// TODO: replace with the real path of the PHP login file, e.g. "../api/login.php"
+
 const LOGIN_API_URL = "../api/login.php";
 
 const form = document.getElementById("loginForm");
@@ -14,7 +14,6 @@ form.addEventListener("submit", async function (e) {
     e.preventDefault();
     errorBox.classList.add("d-none");
 
-    // Bootstrap validation (empty / invalid email)
     if (!form.checkValidity()) {
         form.classList.add("was-validated");
         return;
@@ -29,6 +28,7 @@ form.addEventListener("submit", async function (e) {
     try {
         const response = await fetch(LOGIN_API_URL, {
             method: "POST",
+            credentials: "same-origin",
             headers: {
                 "Content-Type": "application/json"
             },
@@ -41,13 +41,11 @@ form.addEventListener("submit", async function (e) {
         const data = await response.json();
 
         if (data.success) {
-            sessionStorage.setItem("user_id", data.user.user_id);
-            sessionStorage.setItem("user_name", data.user.name);
-            sessionStorage.setItem("user_email", data.user.email);
             window.location.href = "matches.html";
         } else {
             showError(data.message || "Login failed. Please try again.");
         }
+
     } catch (err) {
         showError("Could not reach the server. Please try again.");
     } finally {

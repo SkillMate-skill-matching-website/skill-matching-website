@@ -1,9 +1,10 @@
+
 <?php
 
+// Start PHP session
+session_start();
+
 header("Content-Type: application/json");
-header("Access-Control-Allow-Origin: *");
-header("Access-Control-Allow-Methods: POST");
-header("Access-Control-Allow-Headers: Content-Type");
 
 require_once "../config/db.php";
 
@@ -21,7 +22,7 @@ if ($email === "" || $password === "") {
 }
 
 $stmt = $conn->prepare(
-     "SELECT id AS user_id, name, email, password
+    "SELECT id AS user_id, name, email, password
      FROM users
      WHERE email = ?"
 );
@@ -48,6 +49,14 @@ if (!password_verify($password, $user["password"])) {
     ]);
     exit;
 }
+
+// Regenerate session ID after successful login
+session_regenerate_id(true);
+
+// Store logged-in user's details in PHP session
+$_SESSION["user_id"] = $user["user_id"];
+$_SESSION["user_name"] = $user["name"];
+$_SESSION["user_email"] = $user["email"];
 
 echo json_encode([
     "success" => true,

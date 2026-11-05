@@ -1,3 +1,4 @@
+
 <?php
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
@@ -6,8 +7,11 @@ header("Content-Type: application/json");
 
 require_once "../includes/db.php";
 
-// Get the user ID sent by the matching page
-$user_id = intval($_GET["user_id"] ?? 0);
+// Get the user ID
+session_start();
+
+// Get logged-in user ID from PHP session
+$user_id = intval($_SESSION["user_id"] ?? 0);
 
 if ($user_id <= 0) {
     echo json_encode([
@@ -17,15 +21,23 @@ if ($user_id <= 0) {
     exit;
 }
 
-// Find users who offer what I want to learn
-// and want something I can teach
+// Find reciprocal skill matches
 $sql = "
     SELECT DISTINCT
         u.id AS user_id,
         u.name,
+
+        my_teaching.skill_id AS my_teaching_skill_id,
+        my_learning.skill_id AS my_learning_skill_id,
+
+        their_teaching.skill_id AS their_teaching_skill_id,
+        their_learning.skill_id AS their_learning_skill_id,
+
         offered.skill_name AS they_teach,
         wanted.skill_name AS they_want
+
     FROM user_skills my_teaching
+
     JOIN user_skills my_learning
         ON my_teaching.user_id = my_learning.user_id
 
@@ -72,5 +84,4 @@ echo json_encode([
 
 $stmt->close();
 $conn->close();
-
 ?>
