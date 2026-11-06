@@ -1,34 +1,53 @@
 
 document.addEventListener("DOMContentLoaded", async function () {
-    const matchesContainer = document.getElementById("matchesContainer");
 
-    if (!matchesContainer) {
-        console.error("Matches container not found.");
+    const discoverMatches = document.getElementById("discoverMatches");
+    const incomingRequests = document.getElementById("incomingRequests");
+
+    if (!discoverMatches || !incomingRequests) {
+        console.error("My Matches dropdown containers not found.");
         return;
     }
 
-    matchesContainer.innerHTML = "<p>Loading your matches...</p>";
+    // Display incoming requests placeholder
+    incomingRequests.innerHTML =
+        '<p class="dropdown-item-text text-muted">No requests yet.</p>';
 
+    // Fetch incoming requests (backend integration will come later)
+
+    // Fetch compatible users using PHP session
     try {
-        // Fetch matches using the PHP session
+
+        discoverMatches.innerHTML =
+            '<p class="dropdown-item-text text-muted">Loading matches...</p>';
+
         const response = await fetch("../matching/matches.php", {
             credentials: "same-origin"
         });
 
+        if (!response.ok) {
+            throw new Error("Could not fetch matches.");
+        }
+
         const data = await response.json();
 
-        if (!data.success || !data.matches || data.matches.length === 0) {
-            matchesContainer.innerHTML = "<p>No matches found yet.</p>";
+        if (!data.success || !Array.isArray(data.matches) ||
+            data.matches.length === 0) {
+
+            discoverMatches.innerHTML =
+                '<p class="dropdown-item-text text-muted">No matches found yet.</p>';
             return;
         }
 
-        matchesContainer.innerHTML = "";
+        discoverMatches.innerHTML = "";
 
+        // Display every compatible user
         data.matches.forEach(function (match) {
-            const card = document.createElement("div");
-            card.className = "match-card";
 
-            const name = document.createElement("h3");
+            const card = document.createElement("div");
+            card.className = "match-dropdown-card";
+
+            const name = document.createElement("h6");
             name.textContent = match.name;
 
             const teaches = document.createElement("p");
@@ -37,22 +56,23 @@ document.addEventListener("DOMContentLoaded", async function () {
             const wants = document.createElement("p");
             wants.textContent = "Wants to learn: " + match.they_want;
 
-            const actions = document.createElement("div");
-            actions.className = "match-actions";
+            const requestBtn = document.createElement("button");
+            requestBtn.type = "button";
+            requestBtn.className = "request-btn";
+            requestBtn.textContent = "Send Request";
 
-            // Create Send Request button
-            const sendRequestBtn = document.createElement("button");
-            sendRequestBtn.type = "button";
-            sendRequestBtn.className = "send-request-btn";
-            sendRequestBtn.textContent = "Send Request";
+            const status = document.createElement("p");
+            status.className = "request-status";
 
-           // Send request to matched user
-            sendRequestBtn.addEventListener("click", async function () {
-                sendRequestBtn.disabled = true;
-                sendRequestBtn.textContent = "Sending...";
+            // Send a real exchange request
+            requestBtn.addEventListener("click", async function () {
+
+                requestBtn.disabled = true;
+                requestBtn.textContent = "Sending...";
 
                 try {
-                    const response = await fetch("../api/send-request.php", {
+
+                    const requestResponse = await fetch("../api/send-request.php", {
                         method: "POST",
                         credentials: "same-origin",
                         headers: {
@@ -63,56 +83,43 @@ document.addEventListener("DOMContentLoaded", async function () {
                         })
                     });
 
-                    const result = await response.json();
+                    const result = await requestResponse.json();
 
                     status.textContent = result.message;
                     status.style.color = result.success ? "green" : "red";
 
+                    if (result.success) {
+                        requestBtn.textContent = "Pending";
+                    } else {
+                        requestBtn.disabled = false;
+                        requestBtn.textContent = "Send Request";
+                    }
+
                 } catch (error) {
-                    status.textContent = "Could not send request. Please try again.";
+
+                    console.error("Request error:", error);
+
+                    status.textContent =
+                        "Could not send request. Please try again.";
+
                     status.style.color = "red";
-                } finally {
-                    sendRequestBtn.disabled = false;
-                    sendRequestBtn.textContent = "Send Request";
+
+                    requestBtn.disabled = false;
+                    requestBtn.textContent = "Send Request";
                 }
             });
 
-            const acceptBtn = document.createElement("button");
-            acceptBtn.type = "button";
-            acceptBtn.className = "accept-btn";
-            acceptBtn.textContent = "Accept";
+            card.append(name, teaches, wants, requestBtn, status);
 
-            const rejectBtn = document.createElement("button");
-            rejectBtn.type = "button";
-            rejectBtn.className = "reject-btn";
-            rejectBtn.textContent = "Reject";
-
-            const status = document.createElement("p");
-            status.className = "match-status";
-
-            acceptBtn.addEventListener("click", function () {
-                status.textContent = "You accepted this match!";
-                status.style.color = "green";
-                acceptBtn.disabled = true;
-                rejectBtn.disabled = true;
-            });
-
-            rejectBtn.addEventListener("click", function () {
-                status.textContent = "You rejected this match.";
-                status.style.color = "red";
-                acceptBtn.disabled = true;
-                rejectBtn.disabled = true;
-            });
-
-            actions.append(sendRequestBtn, acceptBtn, rejectBtn);
-            card.append(name, teaches, wants, actions, status);
-
-            matchesContainer.appendChild(card);
+            discoverMatches.appendChild(card);
         });
 
     } catch (error) {
+
         console.error("Error loading matches:", error);
-        matchesContainer.innerHTML =
-            "<p>Could not load matches. Please try again later.</p>";
+
+        discoverMatches.innerHTML =
+            '<p class="dropdown-item-text text-danger">Could not load matches.</p>';
     }
+
 });

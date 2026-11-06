@@ -19,7 +19,39 @@
     <div class="collapse navbar-collapse" id="menu">
       <ul class="navbar-nav ms-auto align-items-md-center">
         <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
-        <li class="nav-item"><a class="nav-link" href="matches.html">My matches</a></li>
+        <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle"
+       href="#"
+       id="matchesDropdown"
+       role="button"
+       data-bs-toggle="dropdown"
+       aria-expanded="false">
+        My Matches
+    </a>
+
+    <div class="dropdown-menu dropdown-menu-end matches-dropdown p-3"
+         aria-labelledby="matchesDropdown">
+
+        <h6 class="dropdown-header">People you can connect with</h6>
+
+        <div id="discoverMatches">
+            <p class="dropdown-item-text text-muted">
+                Loading matches...
+            </p>
+        </div>
+
+        <div class="dropdown-divider"></div>
+
+        <h6 class="dropdown-header">Requests received</h6>
+
+        <div id="incomingRequests">
+            <p class="dropdown-item-text text-muted">
+                No requests yet.
+            </p>
+        </div>
+
+    </div>
+</li>
         <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
         <a class="nav-link" href="../api/logout.php">Log out</a>
       </ul>
@@ -29,13 +61,12 @@
 </nav>
 
 <div class="container section">
-  <h2>Your matches</h2>
-  <p class="muted">People who can teach what you want and want what you teach.</p>
+    <h2>Your matches</h2>
 
-  <!-- PHP teammate: repeat this card for every matched user -->
-  <div id="matchesContainer" class="row g-3">
-  <p class="muted">Loading your matches...</p>
-  </div>
+    <p class="muted">
+        Click on My Matches in the navigation bar to view
+        compatible people and connection requests.
+    </p>
 </div>
 
 <footer class="site-footer">
