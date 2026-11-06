@@ -40,6 +40,43 @@ document.addEventListener("DOMContentLoaded", async function () {
             const actions = document.createElement("div");
             actions.className = "match-actions";
 
+            // Create Send Request button
+            const sendRequestBtn = document.createElement("button");
+            sendRequestBtn.type = "button";
+            sendRequestBtn.className = "send-request-btn";
+            sendRequestBtn.textContent = "Send Request";
+
+           // Send request to matched user
+            sendRequestBtn.addEventListener("click", async function () {
+                sendRequestBtn.disabled = true;
+                sendRequestBtn.textContent = "Sending...";
+
+                try {
+                    const response = await fetch("../api/send-request.php", {
+                        method: "POST",
+                        credentials: "same-origin",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            receiver_id: match.user_id
+                        })
+                    });
+
+                    const result = await response.json();
+
+                    status.textContent = result.message;
+                    status.style.color = result.success ? "green" : "red";
+
+                } catch (error) {
+                    status.textContent = "Could not send request. Please try again.";
+                    status.style.color = "red";
+                } finally {
+                    sendRequestBtn.disabled = false;
+                    sendRequestBtn.textContent = "Send Request";
+                }
+            });
+
             const acceptBtn = document.createElement("button");
             acceptBtn.type = "button";
             acceptBtn.className = "accept-btn";
@@ -67,7 +104,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 rejectBtn.disabled = true;
             });
 
-            actions.append(acceptBtn, rejectBtn);
+            actions.append(sendRequestBtn, acceptBtn, rejectBtn);
             card.append(name, teaches, wants, actions, status);
 
             matchesContainer.appendChild(card);
